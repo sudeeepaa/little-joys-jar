@@ -1,0 +1,38 @@
+services:
+  web:
+    image: ${DOCKERHUB_USERNAME:-local}/little-joys-jar:1.0   # built locally or pulled from Docker Hub
+    build: .
+    container_name: joys-web
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URL: mongodb://mongo:27017/joysjar   # "mongo" = service name, resolved by the compose network
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - joys-net
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: joys-mongo
+    volumes:
+      - mongo-data:/data/db        # persistent storage: survives container removal
+    networks:
+      - joys-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  joys-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

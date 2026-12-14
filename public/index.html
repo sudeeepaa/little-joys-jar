@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Joys Jar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🫙%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="jar" viewBox="0 0 120 130" aria-hidden="true">
+        <ellipse cx="60" cy="122" rx="38" ry="5" fill="#f3d9c9"/>
+        <rect x="34" y="8" width="52" height="16" rx="6" fill="#f7b7a3"/>
+        <path d="M38 24h44v8c14 6 20 18 20 34v38c0 11-8 18-18 18H36c-10 0-18-7-18-18V66c0-16 6-28 20-34z" fill="#fff" stroke="#f3cfc0" stroke-width="3"/>
+        <path d="M30 70v30" stroke="#fde7de" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="46" cy="78" r="4" fill="#5b4a4a"/><circle cx="74" cy="78" r="4" fill="#5b4a4a"/>
+        <circle cx="38" cy="88" r="6" fill="#ffc9c9" opacity=".8"/><circle cx="82" cy="88" r="6" fill="#ffc9c9" opacity=".8"/>
+        <path d="M54 86q6 7 12 0" stroke="#5b4a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h1>Little Joys Jar</h1>
+      <p class="tag">a tiny jar for tiny happy things</p>
+      <span class="count" id="count">0 joys</span>
+    </header>
+
+    <form id="form" autocomplete="off">
+      <input id="text" maxlength="140" placeholder="today I'm happy about…" aria-label="Add a little joy">
+      <button type="submit">add ✿</button>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+
+    <section id="notes" class="notes" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>the jar is empty ✨<br>pop in your first little joy!</p>
+  </main>
+  <footer>made with ♡ · Node.js + MongoDB + Docker</footer>
+  <script src="app.js"></script>
+</body>
+</html>
